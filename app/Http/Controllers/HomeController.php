@@ -36,7 +36,7 @@ class HomeController extends PetcareController
         } elseif ($keluar <= $masuk) {
             $galat = 'Tanggal keluar harus setelah tanggal masuk.';
         }
-        if ($galat) { // tampilkan hasil untuk tanggal bawaan agar halaman tetap berguna
+        if ($galat) {
             $masuk  = date('Y-m-d');
             $keluar = date('Y-m-d', strtotime('+3 days'));
         }
