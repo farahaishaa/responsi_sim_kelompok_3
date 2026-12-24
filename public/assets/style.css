@@ -340,7 +340,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, summary:focus-visible
 .popup-kartu::backdrop { background: rgba(92, 64, 51, .55); }
 
 
-/* ---------- Grafik dashboard (tanpa JavaScript) ---------- */
+/* ---------- Grafik dashboard ---------- */
 .grafik-tegak { display: flex; gap: .5rem; height: 220px; }
 .grafik-tegak .kolom { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; font-size: .75rem; }
 .grafik-tegak .jalur { flex: 1; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--pc-line); }
