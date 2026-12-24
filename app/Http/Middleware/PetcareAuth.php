@@ -5,14 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 
-/**
- * Proteksi halaman berbasis session (data pengguna ada di spreadsheet, bukan database).
- *
- *   PetcareAuth::class            wajib login
- *   PetcareAuth::class . ':admin' wajib login sebagai admin
- *
- * Halaman tujuan diingat supaya setelah login pengguna kembali ke sana.
- */
+
 class PetcareAuth
 {
     public function handle(Request $request, Closure $next, ?string $role = null)
