@@ -13,15 +13,45 @@
         <div class="col-md-4"><div class="stat"><div class="stat-label">Pendapatan (lunas)</div><div class="stat-nilai">{{ $t->rupiah($pendapatan) }}</div></div></div>
     </div>
 
-    <section class="kartu-grafik mb-4">
-        <h2>Pemesanan per jenis hewan</h2>
-        <p class="ket">Tidak termasuk yang dibatalkan</p>
-        @forelse ($jenis as $j => $n)
-            <p class="mb-1">{{ $j }}: <b>{{ $n }}</b> pemesanan</p>
-        @empty
-            <p class="text-muted mb-0">Belum ada pemesanan.</p>
-        @endforelse
-    </section>
+    {{-- Grafik dibuat hanya dengan HTML dan CSS, tanpa JavaScript --}}
+    @php
+        $maksUang  = max(1, ...array_values(array_column($bulan, 'uang')));
+        $maksJenis = max(1, ...array_values($jenis ?: [1]));
+    @endphp
+    <div class="row g-3 mb-4">
+        <div class="col-lg-7">
+            <section class="kartu-grafik">
+                <h2>Pendapatan 6 bulan terakhir</h2>
+                <p class="ket">Reservasi lunas dan selesai, menurut bulan pemesanan</p>
+                <div class="grafik-tegak">
+                    @foreach ($bulan as $b)
+                        <div class="kolom">
+                            <span class="nilai-kolom">{{ $b['uang'] > 0 ? number_format($b['uang'] / 1000, 0, ',', '.') . ' rb' : '0' }}</span>
+                            <div class="jalur">
+                                <div class="batang" style="height: {{ round($b['uang'] / $maksUang * 100, 1) }}%" title="{{ $t->rupiah($b['uang']) }} dari {{ $b['jumlah'] }} pemesanan"></div>
+                            </div>
+                            <span class="label-kolom">{{ $b['label'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <section class="kartu-grafik">
+                <h2>Pemesanan per jenis hewan</h2>
+                <p class="ket">Tidak termasuk yang dibatalkan</p>
+                @forelse ($jenis as $j => $n)
+                    <div class="grafik-baris">
+                        <span>{{ $t->emoji($j) }} {{ $j }}</span>
+                        <div class="jalur"><div class="batang" style="width: {{ round($n / $maksJenis * 100, 1) }}%"></div></div>
+                        <b>{{ $n }}</b>
+                    </div>
+                @empty
+                    <p class="text-muted mb-0">Belum ada pemesanan.</p>
+                @endforelse
+            </section>
+        </div>
+    </div>
 
     <section class="kartu-grafik">
         <h2>Reservasi hari ini</h2>

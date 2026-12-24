@@ -335,6 +335,18 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, summary:focus-visible
     .buka-menu:checked ~ .navbar-collapse { display: block !important; }
 }
 
-/* ---------- Popup detail kandang ---------- */
+/* ---------- Popup detail ---------- */
 .popup-kartu { width: min(26rem, 92vw); border: 0; border-radius: 1rem; padding: 1.5rem; background: var(--pc-mist); color: var(--pc-forest); }
 .popup-kartu::backdrop { background: rgba(92, 64, 51, .55); }
+
+
+/* ---------- Grafik dashboard (tanpa JavaScript) ---------- */
+.grafik-tegak { display: flex; gap: .5rem; height: 220px; }
+.grafik-tegak .kolom { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; font-size: .75rem; }
+.grafik-tegak .jalur { flex: 1; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--pc-line); }
+.grafik-tegak .batang { width: 70%; background: var(--pc-teal); border-radius: 6px 6px 0 0; }
+.grafik-tegak .nilai-kolom { color: var(--pc-muted); white-space: nowrap; }
+.grafik-baris { display: grid; grid-template-columns: 7rem 1fr 2rem; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+.grafik-baris .jalur { background: var(--pc-butter-soft); border-radius: 6px; }
+.grafik-baris .batang { height: 1rem; background: var(--pc-teal); border-radius: 6px; }
+.grafik-baris b { text-align: right; }
