@@ -6,8 +6,6 @@ use Illuminate\Http\Request;
 
 /**
  * Login, daftar, dan keluar. Akun disimpan di sheet Users.
- * Password memakai password_hash()/password_verify() bawaan PHP (bcrypt), jadi hash-nya
- * kompatibel dengan versi PHP native dan tidak bergantung pada pengaturan hashing Laravel.
  */
 class AuthController extends PetcareController
 {
@@ -101,7 +99,6 @@ class AuthController extends PetcareController
         if ($role === 'admin') {
             return route('admin.dashboard');
         }
-        // hanya path di situs ini ("/..."), bukan "//host" atau "/\host"
         return preg_match('#^/(?![/\\\\])#', $next) ? $next : route('layanan');
     }
 }
