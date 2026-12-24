@@ -7,14 +7,12 @@ use DateTime;
 
 class KuotaService
 {
-    /** Cek format Y-m-d dan tanggalnya benar-benar ada (menolak 2026-02-31). */
     public static function tanggalValid(string $s): bool
     {
         $d = DateTime::createFromFormat('!Y-m-d', $s);
         return $d !== false && $d->format('Y-m-d') === $s;
     }
 
-    /** Daftar tanggal [masuk, keluar). */
     public static function rentangMalam(string $masuk, string $keluar): array
     {
         if (!self::tanggalValid($masuk) || !self::tanggalValid($keluar)) {
@@ -30,7 +28,6 @@ class KuotaService
         return $out;
     }
 
-    /** Peta [tanggal => jumlah hewan menginap] untuk satu layanan (reservasi batal diabaikan). */
     public static function hunianPerMalam($layananId, array $reservasi): array
     {
         $peta = [];
@@ -45,7 +42,6 @@ class KuotaService
         return $peta;
     }
 
-    /** Sisa kandang terkecil selama rentang menginap. */
     public static function sisaKuota(array $layanan, string $masuk, string $keluar, array $reservasi): int
     {
         $peta = self::hunianPerMalam($layanan['id'], $reservasi);
@@ -56,7 +52,6 @@ class KuotaService
         return max(0, (int) $layanan['kuota'] - $maks);
     }
 
-    /** Tanggal (dari hari ini ke depan) yang kandangnya sudah penuh, untuk kalender. */
     public static function malamPenuh(array $layanan, array $reservasi): array
     {
         $kuota   = (int) $layanan['kuota'];
@@ -71,7 +66,6 @@ class KuotaService
         return $penuh;
     }
 
-    /** Lunas dan hewan sedang berada di penitipan pada tanggal tertentu. */
     public static function sedangMenginap(array $r, ?string $tanggal = null): bool
     {
         $tanggal = $tanggal ?? date('Y-m-d');
