@@ -2,12 +2,7 @@
 
 namespace App\Services;
 
-/**
- * SIMULASI "Sistem Pembayaran Eksternal" (aktor ketiga pada use case diagram).
- *
- * Pada sistem sungguhan, kelas ini memanggil API payment gateway (Midtrans, Xendit, dll).
- * Di sini kita hanya meniru responsnya.
- */
+
 class PembayaranSimulasi
 {
     public const METODE = ['Transfer Bank', 'E-Wallet', 'QRIS'];
