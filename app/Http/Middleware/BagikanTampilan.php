@@ -7,11 +7,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 
-/**
- * Berjalan di semua halaman PetCare:
- * - mengatur zona waktu (supaya date() memakai WIB di semua versi Laravel)
- * - membagikan $t (pembantu tampilan) dan $pengguna (pengguna yang login) ke semua view
- */
+
 class BagikanTampilan
 {
     public function handle(Request $request, Closure $next)
