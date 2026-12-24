@@ -7,7 +7,7 @@
     @include('partials.stepper', ['aktif' => 3])
     <div class="row justify-content-center">
         <div class="col-lg-7">
-            <h1 class="judul-halaman">Pembayaran pemesanan #{{ $res['id'] }}</h1>
+            <h1 class="judul-halaman">Pembayaran pemesanan</h1>
             <p class="text-muted mb-4">Periksa rinciannya, lalu pilih metode pembayaran.</p>
             <div class="card card-body">
                 <table class="table table-sm mb-3">
@@ -27,7 +27,7 @@
                                 <option>{{ $m }}</option>
                             @endforeach
                         </select>
-                        <div class="form-text">Pembayaran disimulasikan oleh "Sistem Pembayaran Eksternal".</div>
+                        <div class="form-text">Berikut hanya SIMULASI "Sistem Pembayaran Eksternal".</div>
                     </div>
                     <button class="btn btn-primary w-100 mb-2">Bayar {{ $t->rupiah($res['total']) }}</button>
                     <details>
