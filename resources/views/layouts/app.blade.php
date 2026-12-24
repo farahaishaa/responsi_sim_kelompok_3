@@ -14,10 +14,8 @@
     <link href="{{ asset('assets/style.css') }}" rel="stylesheet">
 </head>
 @php
-    // Menandai menu yang sedang aktif berdasarkan nama route
     $aktif = fn(string ...$pola) => request()->routeIs(...$pola) ? ' active' : '';
     $admin = ($pengguna['role'] ?? '') === 'admin';
-    // Sidebar hanya dipakai di halaman admin
     $sidebar = $admin && request()->routeIs('admin.*');
 @endphp
 <body class="{{ $sidebar ? 'pakai-sidebar' : '' }}">
