@@ -4,7 +4,6 @@
 
 @section('content')
 @php
-    // Kalkulator biaya dihitung di server dari isian form
     $pilihan = collect($layanan)->firstWhere('id', request('layanan')) ?? collect($layanan)->first();
     $lama = min(60, max(1, (int) request('hari', 3)));
 @endphp
