@@ -5,13 +5,6 @@ namespace App\Console\Commands;
 use App\Services\SheetClient;
 use Illuminate\Console\Command;
 
-/**
- * php artisan petcare:seed          (hanya jika sheet Layanan masih kosong)
- * php artisan petcare:seed --force  (tambahkan walau sudah ada isinya)
- *
- * Foto memakai gambar dari Unsplash. Jika sebuah foto gagal dimuat, situs otomatis
- * menampilkan gambar bawaan, dan URL foto bisa diganti dari menu Kelola layanan.
- */
 class PetcareSeed extends Command
 {
     protected $signature = 'petcare:seed {--force : Tambahkan walau sheet Layanan sudah berisi}';
