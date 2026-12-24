@@ -4,13 +4,7 @@ namespace App\Services;
 
 use DateTime;
 
-/**
- * Logika ketersediaan kandang. Sengaja tidak bergantung pada framework.
- *
- * Satu "malam" = satu tanggal yang ditempati hewan. Reservasi 10-13 Des berarti
- * menempati malam 10, 11, dan 12 (tanggal keluar tidak dihitung).
- * Kuota layanan = jumlah kandang. Sebuah malam penuh bila jumlah hewan >= kuota.
- */
+
 class KuotaService
 {
     /** Cek format Y-m-d dan tanggalnya benar-benar ada (menolak 2026-02-31). */
