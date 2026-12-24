@@ -153,7 +153,7 @@ class PemesananController extends PetcareController
         return redirect()->route('sukses', ['id' => $res['id']]);
     }
 
-    /** Langkah terakhir: konfirmasi setelah pembayaran berhasil. */
+    /** Konfirmasi setelah pembayaran berhasil. */
     public function sukses(string $id)
     {
         $res = $this->reservasiMilikSendiri($id);
@@ -203,7 +203,7 @@ class PemesananController extends PetcareController
         ]);
     }
 
-    /** Reservasi dengan id tertentu, hanya bila milik pengguna yang login. */
+    /** Reservasi dengan id tertentu. */
     private function reservasiMilikSendiri(string $id): ?array
     {
         $res = $this->sheet()->find('Reservasi', 'id', $id);
