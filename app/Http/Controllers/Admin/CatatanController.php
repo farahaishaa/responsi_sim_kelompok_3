@@ -19,7 +19,7 @@ class CatatanController extends PetcareController
         usort($aktif, fn($a, $b) =>
             [!KuotaService::sedangMenginap($a), $a['tgl_masuk']] <=> [!KuotaService::sedangMenginap($b), $b['tgl_masuk']]);
 
-        $terakhir = []; // kondisi terakhir tiap hewan
+        $terakhir = []; 
         foreach ($semuaCatatan as $c) {
             if (!isset($terakhir[$c['reservasi_id']]) || $c['created_at'] > $terakhir[$c['reservasi_id']]['created_at']) {
                 $terakhir[$c['reservasi_id']] = $c;
