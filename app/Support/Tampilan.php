@@ -4,10 +4,6 @@ namespace App\Support;
 
 use App\Services\SheetClient;
 
-/**
- * Pembantu tampilan untuk file Blade. Di view tersedia sebagai variabel $t
- * (dibagikan oleh middleware BagikanTampilan), contoh: {{ $t->rupiah($harga) }}.
- */
 class Tampilan
 {
     private const BULAN = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -17,7 +13,6 @@ class Tampilan
         return 'Rp ' . number_format((float) $n, 0, ',', '.');
     }
 
-    /** Format tanggal Indonesia, mis. "20 Des 2026" atau "20 Des 2026, 16.38". */
     public function tanggal(string $s, bool $denganJam = false): string
     {
         $t = strtotime($s);
@@ -33,7 +28,6 @@ class Tampilan
         return ['Kucing' => '🐱', 'Anjing' => '🐶', 'Kelinci' => '🐰'][$jenis] ?? '🐾';
     }
 
-    /** Gambar pengganti (SVG) bila layanan belum punya foto atau URL fotonya rusak. */
     public function placeholder(string $jenis): string
     {
         $warna = [
@@ -50,7 +44,7 @@ class Tampilan
         return 'data:image/svg+xml;charset=utf-8,' . rawurlencode($svg);
     }
 
-    /** Sumber gambar layanan: URL foto bila valid, selain itu gambar pengganti. */
+ 
     public function fotoSrc(array $l): string
     {
         $url = trim($l['foto_url'] ?? '');
@@ -67,7 +61,6 @@ class Tampilan
         ][$status] ?? 'st-selesai';
     }
 
-    /** Pilihan kondisi hewan pada catatan harian: [nama => kelas badge]. */
     public function daftarKondisi(): array
     {
         return [
@@ -83,7 +76,6 @@ class Tampilan
         return $this->daftarKondisi()[$kondisi] ?? 'st-selesai';
     }
 
-    /** Jumlah catatan per reservasi: [reservasi_id => jumlah]. */
     public function hitungCatatan(array $catatan): array
     {
         $n = [];
