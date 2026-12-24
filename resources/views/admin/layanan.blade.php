@@ -4,7 +4,6 @@
 
 @section('content')
 @php
-    // Form dibuka lewat alamat: ?tambah=1 atau ?ubah=ID
     $edit = collect($layanan)->firstWhere('id', request('ubah'));
     $buka = $edit || request()->has('tambah');
 @endphp
