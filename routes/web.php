@@ -11,14 +11,6 @@ use App\Http\Middleware\BagikanTampilan;
 use App\Http\Middleware\PetcareAuth;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Route PetCare
-|--------------------------------------------------------------------------
-| Semua halaman melewati BagikanTampilan (zona waktu + variabel $t untuk Blade).
-| Halaman yang butuh login memakai PetcareAuth; halaman admin memakai PetcareAuth:admin.
-| Middleware dipanggil lewat nama kelasnya, jadi tidak perlu mengubah bootstrap/app.php.
-*/
 Route::middleware([BagikanTampilan::class])->group(function () {
 
     // Terbuka untuk semua pengunjung
