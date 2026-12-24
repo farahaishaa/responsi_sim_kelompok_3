@@ -9,7 +9,7 @@
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <h1>Pergi tenang, kabar hewanmu tetap sampai.</h1>
-                <p class="lead">Titipkan kucing, anjing, atau kelinci di kandang yang bersih. Pengelola menulis catatan kondisi setiap hari, dan kamu bisa membacanya kapan saja.</p>
+                <p class="lead">Titipkan kucing, anjing, atau kelinci di kandang yang bersih. Pengelola akan menulis catatan kondisi setiap hari, dan kamu bisa membacanya kapan saja!. Pesan Layanan Sekarang!</p>
                 <div class="d-flex flex-wrap gap-2">
                     <a class="btn btn-accent btn-lg" href="{{ route('layanan') }}">Lihat layanan</a>
                     @if ($pengguna && ($pengguna['role'] ?? '') !== 'admin')
