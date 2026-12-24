@@ -6,7 +6,6 @@ use App\Http\Controllers\PetcareController;
 use App\Services\KuotaService;
 use App\Support\Tampilan;
 
-/** Dashboard admin: ringkasan, grafik, dan daftar reservasi hari ini. */
 class DashboardController extends PetcareController
 {
     public function index()
@@ -17,7 +16,6 @@ class DashboardController extends PetcareController
         $usersById   = $this->sheet()->byId('Users');
         $hariIni     = date('Y-m-d');
 
-        /* ---- Angka ringkas ---- */
         $menunggu = 0;
         $pendapatan = 0.0;
         $sedangDititip = 0;
@@ -27,7 +25,6 @@ class DashboardController extends PetcareController
             if (KuotaService::sedangMenginap($r, $hariIni)) { $sedangDititip++; }
         }
 
-        /* ---- Enam bulan terakhir (reservasi yang sudah dibayar) ---- */
         $bulan = [];
         for ($i = 5; $i >= 0; $i--) {
             $kunci = date('Y-m', strtotime("first day of -$i month"));
@@ -45,7 +42,6 @@ class DashboardController extends PetcareController
             }
         }
 
-        /* ---- Komposisi jenis hewan (pemesanan yang tidak dibatalkan) ---- */
         $jenis = [];
         foreach ($reservasi as $r) {
             if ($r['status'] === 'Dibatalkan') { continue; }
@@ -54,7 +50,6 @@ class DashboardController extends PetcareController
         }
         arsort($jenis);
 
-        /* ---- Reservasi hari ini ---- */
         $hariIniRows = [];
         foreach ($reservasi as $r) {
             if ($r['status'] !== 'Lunas') { continue; }
