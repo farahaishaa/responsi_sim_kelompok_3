@@ -6,7 +6,8 @@ use App\Services\SheetClient;
 use Illuminate\Console\Command;
 
 /**
- * php artisan petcare:admin admin@petcare.com "Admin" "123admin"
+ * php artisan petcare:admin admin@petcare.com "123admin" "admin"
+ * email: "admin@petcare.com" password:"123admin"
  *
  * Pendaftaran lewat situs selalu menghasilkan akun pemilik hewan, jadi akun admin
  * hanya bisa dibuat dengan perintah ini.
